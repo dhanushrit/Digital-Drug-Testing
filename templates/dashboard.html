@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New case</h1>
+<form method="post" action="{{ url_for('new_case') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Case number <input name="case_no" maxlength="50" required></label>
+  <label>Sample description <input name="sample_desc" maxlength="255" required></label>
+  <button>Create case</button>
+</form>
+<h2>Cases</h2>
+{% for c in cases %}<p class="msg"><a href="{{ url_for('case_page', case_id=c.id) }}">{{ c.case_no }}</a> {{ c.sample_desc }}</p>
+{% else %}<p>No cases yet. Create one to start testing.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Drug Testing Companion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>Field Drug Testing Companion
+    {% if current_user.is_authenticated %}<nav><a href="{{ url_for('dashboard') }}">Cases</a>
+    {% if current_user.role == 'admin' %}<a href="{{ url_for('audit') }}">Audit log</a>{% endif %}
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Log out</button></form></nav>{% endif %}
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<p class="msg" role="alert">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

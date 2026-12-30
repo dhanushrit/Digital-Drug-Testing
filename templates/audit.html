@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Audit log</h1>
+{% for l in logs %}<p class="msg">{{ l.created_at }}: {{ l.user.name }}. {{ l.action }}</p>{% endfor %}
+{% endblock %}

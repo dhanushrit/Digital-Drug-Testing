@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Case {{ case.case_no }}</h1>
+<p>{{ case.sample_desc }}</p>
+<form method="post" enctype="multipart/form-data" id="test">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Test kit <select name="kit_id" id="kit">
+    {% for k in kits %}<option value="{{ k.id }}" data-wait="{{ k.wait_seconds }}" data-help="{{ k.instructions }}">{{ k.name }}</option>{% endfor %}
+  </select></label>
+  <p id="help"></p>
+  <button type="button" id="start">Start timer</button>
+  <p id="timer" role="status"></p>
+  <label>Photo <input type="file" name="photo" id="photo" accept="image/jpeg,image/png" capture="environment" required></label>
+  <p id="step">Add a photo that shows the reaction and a white card.</p>
+  <canvas id="view"></canvas>
+  {% for n in ["sx", "sy", "wx", "wy", "lat", "lon"] %}<input type="hidden" name="{{ n }}" id="{{ n }}">{% endfor %}
+  <button id="save" disabled>Analyse and save</button>
+</form>
+<h2>Results</h2>
+{% for r in case.results %}<p class="msg"><strong>{{ r.result }}</strong> ({{ r.kit.name }}), {{ r.created_at }}. Presumptive, lab confirmation required.</p>
+{% else %}<p>No tests yet.</p>{% endfor %}
+<p><a href="{{ url_for('report', case_id=case.id) }}">Download PDF report</a></p>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
